@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Chat Box: Your Friendly Guide to Claude</title>
+<meta name="description" content="A beginner-friendly guide to Claude: the products, which model to pick, how to ask well, and the features worth learning first.">
+<meta name="author" content="Bala Labhishetty">
+<style>
+:root{--bg:#faf9f6;--fg:#1f1e1c;--mut:#6b6862;--acc:#c2410c;--line:#e7e3dc;--card:#fff;--code:#f3f1ec}
+@media (prefers-color-scheme:dark){:root{--bg:#161513;--fg:#ece9e3;--mut:#a29e96;--acc:#fb923c;--line:#2e2c28;--card:#1e1d1a;--code:#25231f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{padding:72px 24px 40px;border-bottom:1px solid var(--line);text-align:center}
+header .kicker{color:var(--acc);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px auto;max-width:820px;letter-spacing:-.02em}
+header .by{color:var(--mut);font-size:15px}
+.wrap{display:grid;grid-template-columns:240px minmax(0,760px);gap:56px;justify-content:center;padding:40px 24px 80px}
+nav{position:sticky;top:24px;align-self:start;font-size:14px}
+nav b{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+nav ol{list-style:none;padding:0;margin:0}
+nav li{margin:6px 0}
+nav a{color:var(--mut);text-decoration:none}
+nav a:hover{color:var(--acc)}
+@media (max-width:980px){.wrap{grid-template-columns:minmax(0,760px)}nav{position:static;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}}
+main h2{font-size:28px;letter-spacing:-.01em;margin:56px 0 12px;padding-top:8px;scroll-margin-top:16px}
+main h2:first-child{margin-top:0}
+main h3{font-size:20px;margin:32px 0 8px}
+a{color:var(--acc)}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:.9em}
+pre{background:var(--code);padding:16px;border-radius:10px;overflow-x:auto}
+pre code{padding:0;background:none}
+li{margin:4px 0}
+.box{display:inline-block;width:15px;height:15px;border:2px solid var(--acc);border-radius:4px;margin-right:8px;vertical-align:-2px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:32px 24px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">A beginner's guide</div>
+<h1>Beyond the Chat Box: Your Friendly Guide to Claude</h1>
+<div class="by">By Bala Labhishetty · Updated December 30, 2026</div>
+</header>
+<div class="wrap">
+<nav><b>On this page</b><ol><li><a href="#why-this-guide">Why this guide</a></li><li><a href="#what-claude-is-and-where-you-can-use-it">What Claude is and where you can use it</a></li><li><a href="#the-claude-products-the-app-cowork-and-claude-code">The Claude products: the app, Cowork and Claude Code</a></li><li><a href="#choosing-a-model">Choosing a model</a></li><li><a href="#your-first-conversations-how-to-ask-well">Your first conversations: how to ask well</a></li><li><a href="#working-with-your-files">Working with your files</a></li><li><a href="#projects-and-memory">Projects and memory</a></li><li><a href="#making-things-artifacts">Making things: artifacts</a></li><li><a href="#research-and-web-search">Research and web search</a></li><li><a href="#connecting-your-tools">Connecting your tools</a></li><li><a href="#for-developers-claude-code-and-the-api">For developers: Claude Code and the API</a></li><li><a href="#using-claude-well-and-safely">Using Claude well and safely</a></li><li><a href="#a-7-day-starter-plan">A 7-day starter plan</a></li><li><a href="#sources">Sources</a></li><li><a href="#keep-exploring">Keep exploring</a></li></ol></nav>
+<main>
+<h2 id="why-this-guide">Why this guide</h2>
+<p>If you haven’t used Claude yet, or you’ve only asked it a question or two, start here. You don’t need a technical background or any AI experience. All you need is a free account and about 15 minutes.</p>
+<p>Most people use AI like a search box: type a question, read the answer, move on. That’s a fine start, but it leaves most of the value on the table. Today Claude can read your files, research the web, write and edit documents with you, build slides and spreadsheets, and work through multi-step tasks on its own. This guide walks you from that first chat to that kind of real work, one step at a time.</p>
+<p>By the end you will know:</p>
+<ul>
+<li>Which Claude product to use, and which model to pick</li>
+<li>How to ask so you get useful answers the first time</li>
+<li>The features worth learning first, with prompts you can copy</li>
+<li>How to use it safely, and a simple 7-day plan to build the habit</li>
+</ul>
+<p>Read it top to bottom, or jump to the section you need. Each one stands on its own.</p>
+<p>Claude changed more in 2026 than in any year before, so this guide puts the basics in one place for people just starting out. It covers what Claude is, which model to pick, how to ask well, and the features worth learning first.</p>
+<p>I wrote it from my own learning, collected from many articles, videos and Anthropic’s own pages. It is a personal project and is not connected to my employer or any employer’s tools. Features change quickly, so check the official links in the Sources section before relying on any detail.</p>
+<h2 id="what-claude-is-and-where-you-can-use-it">What Claude is and where you can use it</h2>
+<p>Claude is Anthropic’s AI assistant. You talk to it in plain language, and it can answer questions, write, analyze files, research the web, and build documents, slides and small apps. One account works everywhere, and your chats, projects and memory sync across devices (<a href="https://claude.com/download" target="_blank" rel="noopener">Download Claude</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web at claude.ai</td>
+<td>The quickest start; no install</td>
+</tr>
+<tr>
+<td>Desktop app (Mac, Windows, Linux beta)</td>
+<td>Everyday use; works with your local files and apps</td>
+</tr>
+<tr>
+<td>Mobile app (iOS, Android)</td>
+<td>Questions on the go, voice, photos</td>
+</tr>
+<tr>
+<td>Claude in Chrome</td>
+<td>Letting Claude click, navigate and fill forms in your browser</td>
+</tr>
+<tr>
+<td>Excel, PowerPoint, Word add-ins</td>
+<td>Working inside Office files</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td>Asking Claude inside your team’s channels</td>
+</tr>
+<tr>
+<td>Claude Code (terminal, VS Code, JetBrains, desktop)</td>
+<td>Writing and changing software</td>
+</tr>
+</tbody>
+</table></div>
+<p>Claude apps work on every plan, from Free up to Enterprise, but some features need a paid plan. If you are new, start with the web or desktop app and add the others later.</p>
+<h2 id="the-claude-products-the-app-cowork-and-claude-code">The Claude products: the app, Cowork and Claude Code</h2>
+<p>In late 2026 there are really two products to learn: the Claude app for almost everything, and Claude Code for software. Cowork, which you will see in older videos, is now part of the Claude app.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>What it is</th>
+<th>Who it’s for</th>
+<th>Where you use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude app</td>
+<td>One place for quick questions and bigger tasks: chat, files, research, docs, slides, designs</td>
+<td>Everyone</td>
+<td>Web (claude.ai), desktop, mobile</td>
+</tr>
+<tr>
+<td>Cowork (now inside the Claude app)</td>
+<td>The ability to hand Claude a multi-step task that works across your files and connected tools, keeps running after you close the laptop, and can run on a schedule</td>
+<td>Paid plans</td>
+<td>Same Claude app; no separate place to go</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>A coding agent that reads your codebase, edits files and runs commands</td>
+<td>Developers</td>
+<td>Terminal, VS Code, JetBrains, desktop, web, Slack</td>
+</tr>
+<tr>
+<td>Claude in your tools</td>
+<td>Claude inside apps you already use</td>
+<td>Anyone who lives in those apps</td>
+<td>Chrome, Excel, PowerPoint, Word, Slack</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-happened-to-cowork">What happened to Cowork</h3>
+<p>Anthropic launched Cowork early in 2026 as a separate space for longer, hands-off work. People found it confusing to decide whether a task belonged in Chat or Cowork. So on September 16, 2026, Anthropic merged the two: you describe what you need in a normal chat, and Claude decides whether it needs a quick reply or a longer task (<a href="https://claude.com/blog/cowork-is-now-claude" target="_blank" rel="noopener">Anthropic announcement</a>).</p>
+<p>What Cowork brought into the app:</p>
+<ul>
+<li>Multi-step tasks that use your files, tools and connectors</li>
+<li>Work that continues in the cloud after you close the app, with several tasks running at once</li>
+<li>Scheduled tasks, such as “every Monday, build last week’s summary”</li>
+<li>A built-in browser, so Claude can open sites and fill forms</li>
+</ul>
+<p>The merged app reached Pro and Max first, then Enterprise on October 23 and Team on November 12. Your old Cowork chats, projects, connectors and skills carried over.</p>
+<h3 id="which-one-should-you-start-with">Which one should you start with?</h3>
+<ul>
+<li><strong>Not a developer:</strong> the Claude app. Ask for a quick answer or a whole report in the same chat.</li>
+<li><strong>Write software:</strong> the Claude app for everyday work, plus Claude Code in your editor or terminal.</li>
+<li><strong>Spend your day in Office or Chrome:</strong> add the Claude add-in or extension there once you know the basics.</li>
+</ul>
+<h2 id="choosing-a-model">Choosing a model</h2>
+<p>For most everyday work, the default model in the app is fine; switch only when a task feels too slow or too hard. Claude comes in tiers: Haiku is the fastest and cheapest, Sonnet is the middle, and Opus is the most capable of the three (<a href="https://9to5mac.com/2026/09/22/anthropic-upgrades-claude-with-new-opus-5-5-model-details-here/" target="_blank" rel="noopener">9to5Mac</a>). Above them sits a new Mythos tier, whose public version is called Fable.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Released</th>
+<th>Think of it as</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" rel="noopener">Claude Opus 5.6</a></td>
+<td>Dec 21, 2026</td>
+<td>Deep thinker; the newest top Opus</td>
+<td>Hard problems, complex coding, long documents, rich artifacts</td>
+</tr>
+<tr>
+<td><a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" rel="noopener">Claude Sonnet 5.6</a></td>
+<td>Dec 21, 2026</td>
+<td>The everyday workhorse</td>
+<td>Most writing, reports, reviews and bug fixes</td>
+</tr>
+<tr>
+<td><a href="https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/" target="_blank" rel="noopener">Claude Haiku 5.5</a></td>
+<td>Fall 2026</td>
+<td>Fast and light</td>
+<td>Quick questions, short rewrites, high volume</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/news/claude-fable-5-mythos-5" target="_blank" rel="noopener">Claude Fable 5.2</a></td>
+<td>Nov 9, 2026</td>
+<td>Most capable public model (Mythos tier)</td>
+<td>Long, complex projects that run for a while</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-2026-got-here">How 2026 got here</h3>
+<ol>
+<li>June 9: Anthropic released Fable 5, its first Mythos-class model for general use, alongside Mythos 5 for a small group of security partners.</li>
+<li>September 16: Cowork and chat merged into one Claude app, and Docs and Slides arrived.</li>
+<li>September 22: Opus 5.5 arrived, performing near Fable 5.1 on most work at about 40% lower cost than Opus 5 (<a href="https://sdtimes.com/ai-models/claude-opus-5-5-keeping-safety-ahead-of-capabilities/" target="_blank" rel="noopener">SD Times</a>).</li>
+<li>Late September onward: Sonnet 5.5 and then Haiku 5.5 followed.</li>
+<li>November 9: Fable 5.2 and Mythos 5.2 added improvements in coding, reasoning and vision.</li>
+<li>December 21: Opus 5.6 and Sonnet 5.6 launched at the same prices as the 5.5 models, with Opus 5.6 stronger at vision and spatial tasks (<a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" rel="noopener">MacRumors</a>).</li>
+</ol>
+<p>A tip for beginners: pick a model by the job, not by the biggest name. A faster model that answers in seconds is often the better tool.</p>
+<h2 id="your-first-conversations-how-to-ask-well">Your first conversations: how to ask well</h2>
+<p>The biggest jump in quality comes from giving Claude the context a smart new colleague would need. Anthropic’s golden rule: show your prompt to a friend, and if they couldn’t do the task from it, Claude probably can’t either (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Prompting best practices</a>).</p>
+<p>Four habits cover most of it:</p>
+<ol>
+<li><strong>Say who it’s for and why.</strong> “For my team’s Friday update” changes the tone and length.</li>
+<li><strong>Give the material.</strong> Paste the notes or attach the file instead of describing it.</li>
+<li><strong>Show an example.</strong> One sample of the style you want beats a paragraph describing it; Anthropic calls examples one of the most reliable ways to steer format and tone.</li>
+<li><strong>Name the output.</strong> Say “5 bullets”, “a table” or “under 150 words”.</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Weak prompt</th>
+<th>Better prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write an email about the meeting.</td>
+<td>Write a short email to my team summarizing today’s planning meeting. Notes are below. Keep it under 150 words, list the 3 decisions, and end with who owns each next step.</td>
+</tr>
+<tr>
+<td>Explain Kubernetes.</td>
+<td>Explain Kubernetes to a project manager with no coding background. Use one everyday analogy and keep it to 4 short paragraphs.</td>
+</tr>
+<tr>
+<td>Make this better.</td>
+<td>Tighten this paragraph for a LinkedIn post. Keep my voice, cut it by a third, and remove jargon.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Treat the first answer as a draft. Reply with what to change, such as “shorter”, “more formal” or “add a table”, and Claude revises it.</p>
+<h2 id="working-with-your-files">Working with your files</h2>
+<p>Attach a file with the + button or drag it into the chat, then ask your question about it (<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">Upload files to Claude</a>). Claude reads PDFs, Word files, CSV and Excel sheets, text, HTML, JSON and EPUB, plus JPEG, PNG, GIF and WebP images.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Chat uploads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size per file</td>
+<td>500 MB</td>
+</tr>
+<tr>
+<td>Files per chat</td>
+<td>20</td>
+</tr>
+<tr>
+<td>PDF length</td>
+<td>1,000 pages; charts and images are read for PDFs of 100 pages or fewer</td>
+</tr>
+<tr>
+<td>Image size</td>
+<td>Up to 8000 × 8000 pixels</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try these first:</p>
+<ul>
+<li>“Summarize this PDF in 5 bullets and list anything I need to act on.”</li>
+<li>“From this spreadsheet, which 3 months had the highest spend, and why might that be?”</li>
+<li>“Here’s a photo of a whiteboard. Turn it into clean meeting notes.”</li>
+</ul>
+<p>Excel uploads need code execution and file creation turned on in settings. For long PDFs, mention page numbers as your PDF viewer shows them.</p>
+<h2 id="projects-and-memory">Projects and memory</h2>
+<p>Use a project for any topic you return to, so you stop re-explaining yourself. A project is a workspace with its own chats, uploaded files and standing instructions, and every chat inside it starts with that context (<a href="https://support.claude.com/en/articles/9519177" target="_blank" rel="noopener">Projects</a>). Free accounts can create up to five projects.</p>
+<p>Good first projects:</p>
+<ul>
+<li><strong>Job search:</strong> your resume, target roles, and an instruction like “tailor everything to AI architect roles”.</li>
+<li><strong>Learning a topic:</strong> your notes and links, with “explain at an intermediate level, with examples”.</li>
+<li><strong>A side project:</strong> the plan, decisions so far, and your preferred writing style.</li>
+</ul>
+<p><strong>Memory</strong> lets Claude carry useful facts between chats, such as your role or preferred format. It is on by default for Free, Pro, Max and Ultra plans, and each project keeps its own memory. You can review or turn off memory in Settings, and use an incognito chat when you don’t want a conversation remembered.</p>
+<h2 id="making-things-artifacts">Making things: artifacts</h2>
+<p>This is the biggest change of 2026: Claude no longer just replies with text, it builds things you can keep, edit and share. These are called artifacts, and they open next to the chat. In October, Docs, Slides and Design came out of beta for every plan, including Free (<a href="https://claude.com/changelog/docs-slides-design-out-of-beta" target="_blank" rel="noopener">changelog</a>). In November, Sheets, Whiteboards and Data joined them (<a href="https://www.theregister.com/a/5308988" target="_blank" rel="noopener">The Register</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What you get</th>
+<th>Try asking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docs</td>
+<td>A living document you and others can edit and comment on</td>
+<td>“Write a one-page project brief from these notes”</td>
+</tr>
+<tr>
+<td>Slides</td>
+<td>A presentation, exportable to PowerPoint or PDF</td>
+<td>“Make a 6-slide deck introducing our team’s goals”</td>
+</tr>
+<tr>
+<td>Sheets</td>
+<td>A spreadsheet with formulas</td>
+<td>“Build a monthly budget tracker”</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Posters, flyers, app screens, landing pages</td>
+<td>“Design a flyer for a community event”</td>
+</tr>
+<tr>
+<td>Whiteboards</td>
+<td>Boxes, arrows and sticky notes to rearrange</td>
+<td>“Put a brainstorm of team offsite ideas on a whiteboard”</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>A dashboard of charts from your data</td>
+<td>“Turn this CSV into a sales dashboard”</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>A short animated video</td>
+<td>“Make a 20-second animated intro for my channel”</td>
+</tr>
+</tbody>
+</table></div>
+<p>You don’t need to name the type. Ask for “a deck” or “a budget” and Claude picks the right one. Artifacts start private; you choose when to share the link.</p>
+<h2 id="research-and-web-search">Research and web search</h2>
+<p>Ask Claude about anything current, such as news, prices, or the latest version of a tool, and it searches the web and shows its sources. Click the sources to check them; that habit matters more than any prompt trick.</p>
+<p>Prompts that work well:</p>
+<ul>
+<li>“Compare the top 3 project management tools for a 10-person team. Use current pricing and link your sources.”</li>
+<li>“What changed in [topic] this year? Give me a short timeline with sources.”</li>
+<li>“Find 5 beginner courses on cloud security and say who each one suits.”</li>
+</ul>
+<p>For bigger questions, ask for a written report. Claude can run many searches, compare sources and give you a document instead of a chat reply.</p>
+<h2 id="connecting-your-tools">Connecting your tools</h2>
+<p>Once the basics feel natural, connect Claude to the apps you already use. Anthropic describes three building blocks (<a href="https://claude.com/docs/extend/overview" target="_blank" rel="noopener">Connectors, skills, and plugins</a>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Building block</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connector</td>
+<td>Gives Claude access to an app or data source</td>
+<td>Search your Google Drive or Slack</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Teaches Claude how to do a task your way</td>
+<td>A house style for weekly reports</td>
+</tr>
+<tr>
+<td>Plugin</td>
+<td>Bundles skills and connectors into one install</td>
+<td>A sales or finance toolkit</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three now live on one <strong>Plugins</strong> page in the sidebar, which replaced the old Customize page (<a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page" target="_blank" rel="noopener">Help Center</a>). Type “/” in a chat to use a skill.</p>
+<p>Claude can also act for you. With Claude in Chrome it can navigate websites, click and fill forms (<a href="https://claude.com/download" target="_blank" rel="noopener">Download Claude</a>). In the desktop app, computer use lets it work in other apps on your computer. Start with small, low-risk tasks, and review anything before Claude sends, buys or deletes.</p>
+<h2 id="for-developers-claude-code-and-the-api">For developers: Claude Code and the API</h2>
+<p>If you write software, Claude Code is the next step. It reads your whole codebase, edits files across it, runs commands, and helps you build features and fix bugs (<a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code overview</a>). It runs in the terminal, in VS Code and JetBrains, in the desktop app, on the web, and in Slack.</p>
+<p>Install it on macOS, Linux or WSL with one command, then run <code>claude</code> inside a project folder:</p>
+<pre><code class="language-bash">curl -fsSL https://claude.ai/install.sh | bash
+cd your-project
+claude
+</code></pre>
+<p>Good first tasks:</p>
+<ul>
+<li>“Explain what this project does and how it’s organized.”</li>
+<li>“Write tests for the date-parsing function and run them.”</li>
+<li>“Find why the login page is slow and suggest a fix.”</li>
+</ul>
+<p>Add a <code>CLAUDE.md</code> file to your project with your conventions, so Claude follows them every session. To build Claude into your own app, start with the <a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude Platform docs</a>.</p>
+<h2 id="using-claude-well-and-safely">Using Claude well and safely</h2>
+<p>Claude is a strong assistant, not an authority, so you stay responsible for what you send, publish or decide.</p>
+<ul>
+<li><strong>Check the facts that matter.</strong> Open the cited sources for numbers, dates, names and anything legal, medical or financial.</li>
+<li><strong>Keep sensitive data out.</strong> Don’t paste passwords, ID numbers or account details. At work, follow your employer’s rules on which AI tools and data are allowed.</li>
+<li><strong>Review before it acts.</strong> When Claude sends messages, edits files or uses your browser, read what it plans first.</li>
+<li><strong>Ask it to show its thinking.</strong> “What assumptions did you make?” and “What could be wrong here?” catch many mistakes.</li>
+<li><strong>Use incognito chats</strong> for anything you don’t want saved to memory.</li>
+</ul>
+<h2 id="a-7-day-starter-plan">A 7-day starter plan</h2>
+<p>Spend 15 minutes a day for a week, and by the end Claude will be part of how you work.</p>
+<ul>
+<li><span class="box"></span> <strong>Day 1:</strong> Install the desktop or mobile app. Ask three questions you’d normally search for.</li>
+<li><span class="box"></span> <strong>Day 2:</strong> Rewrite one real email or message using the four habits above.</li>
+<li><span class="box"></span> <strong>Day 3:</strong> Upload a PDF or spreadsheet and ask for a summary and three insights.</li>
+<li><span class="box"></span> <strong>Day 4:</strong> Create a project for something ongoing, with files and instructions.</li>
+<li><span class="box"></span> <strong>Day 5:</strong> Ask for a doc or a short slide deck, then edit it yourself.</li>
+<li><span class="box"></span> <strong>Day 6:</strong> Research a current question and check every source it cites.</li>
+<li><span class="box"></span> <strong>Day 7:</strong> Connect one app you use daily, or try Claude Code if you write software.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Official Anthropic pages:</p>
+<ul>
+<li><a href="https://www.anthropic.com/news/claude-fable-5-mythos-5" target="_blank" rel="noopener">Claude Fable 5 and Claude Mythos 5</a></li>
+<li><a href="https://www.anthropic.com/news/claude-opus-5-5" target="_blank" rel="noopener">Claude Opus 5.5</a></li>
+<li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic newsroom: Opus 5.6 and Sonnet 5.6</a></li>
+<li><a href="https://claude.com/blog/cowork-is-now-claude" target="_blank" rel="noopener">Claude Cowork and chat are now one Claude</a></li>
+<li><a href="https://claude.com/download" target="_blank" rel="noopener">Download Claude</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Prompting best practices</a></li>
+<li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">Upload files to Claude</a></li>
+<li><a href="https://support.claude.com/en/articles/9519177" target="_blank" rel="noopener">Projects</a></li>
+<li><a href="https://claude.com/changelog/docs-slides-design-out-of-beta" target="_blank" rel="noopener">Docs, Slides, and Design out of beta</a></li>
+<li><a href="https://claude.com/docs/extend/overview" target="_blank" rel="noopener">Connectors, skills, and plugins</a></li>
+<li><a href="https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page" target="_blank" rel="noopener">One Plugins page</a></li>
+<li><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code overview</a></li>
+<li><a href="https://platform.claude.com/docs/en/home" target="_blank" rel="noopener">Claude Platform docs</a></li>
+</ul>
+<p>News coverage:</p>
+<ul>
+<li><a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" rel="noopener">MacRumors on Opus 5.6 and Sonnet 5.6</a></li>
+<li><a href="https://9to5mac.com/2026/09/22/anthropic-upgrades-claude-with-new-opus-5-5-model-details-here/" target="_blank" rel="noopener">9to5Mac on the model lineup</a></li>
+<li><a href="https://sdtimes.com/ai-models/claude-opus-5-5-keeping-safety-ahead-of-capabilities/" target="_blank" rel="noopener">SD Times on Opus 5.5</a></li>
+<li><a href="https://thenewstack.io/claude-sonnet-55-launch/" target="_blank" rel="noopener">The New Stack on Sonnet 5.5</a></li>
+<li><a href="https://thenewstack.io/anthropic-claude-unified-interface/" target="_blank" rel="noopener">The New Stack on the unified Claude app</a></li>
+<li><a href="https://www.deeplearning.ai/the-batch/claude-fills-out-its-model-family/" target="_blank" rel="noopener">The Batch on Haiku 5.5 and Sonnet 5.5</a></li>
+<li><a href="https://www.theregister.com/a/5308988" target="_blank" rel="noopener">The Register on Sheets, Whiteboards and Data</a></li>
+</ul>
+<h2 id="keep-exploring">Keep exploring</h2>
+<p>If this guide got you curious, here are two more things I’ve written on AI:</p>
+<ul>
+<li><a href="https://bala-labhishetty.github.io/ai-harness-guide/" target="_blank" rel="noopener">AI Harness Guide</a>: why the model is only one part of an AI system, and how tools and context turn it into something that gets work done.</li>
+<li><a href="https://bala-labhishetty.github.io/ai-news.github.io/" target="_blank" rel="noopener">AI News</a>: a feed of the latest AI headlines in one place, to keep up as things change.</li>
+</ul>
+</main>
+</div>
+<footer>Personal learning project by Bala Labhishetty. Not affiliated with Anthropic or any employer. Features change often; check the linked sources.</footer>
+</body>
+</html>
